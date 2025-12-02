@@ -221,6 +221,25 @@ return {
         -- ts_ls = {},
         --
 
+        pyright = {},
+        terraformls = {},
+        helm_ls = {},
+        ansiblels = {},
+        dockerls = {},
+        gh_actions_ls = {},
+        yamlls = {},
+        -- yamlls = {
+        --   settings = {
+        --     redhat = { telemetry = { enabled = false } },
+        --     yaml = {
+        --       format = { enabled = true },
+        --       schemaStore = { enable = true },
+        --       schemas = {
+        --         ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.32.1-standalone-strict/all.json'] = '/*.yaml',
+        --       },
+        --     },
+        --   },
+        -- },
         lua_ls = {
           -- cmd = { ... },
           -- filetypes = { ... },

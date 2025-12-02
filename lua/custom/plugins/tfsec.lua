@@ -1,0 +1,86 @@
+return {}
+-- return {
+--   'nvimtools/none-ls.nvim',
+--   config = function()
+--     local null_ls = require 'null-ls'
+--
+--     -- Função que remove banners/trash antes do JSON
+--     local function extract_json(lines)
+--       local out = {}
+--       local found = false
+--
+--       for _, l in ipairs(lines) do
+--         if not found then
+--           if l:match '^{' then
+--             found = true
+--             table.insert(out, l)
+--           end
+--         else
+--           table.insert(out, l)
+--         end
+--       end
+--
+--       return table.concat(out, '\n')
+--     end
+--
+--     local trivy = {
+--       method = null_ls.methods.DIAGNOSTICS,
+--       filetypes = { 'terraform', 'tf', 'yaml', 'yml', 'tpl', 'helm' },
+--       name = 'trivy',
+--       generator = null_ls.generator {
+--         command = 'trivy',
+--         args = {
+--           'config',
+--           '--format=json',
+--           '--quiet',
+--           '--skip-version-check',
+--           '$DIRNAME',
+--         },
+--         to_stdin = false,
+--         from_stderr = true,
+--         format = 'raw',
+--
+--         on_output = function(params, done)
+--           vim.notify('RAW:\n' .. params.output)
+--           if not params.output then
+--             return done {}
+--           end
+--
+--           local raw_lines = vim.split(params.output, '\n')
+--           local json_text = extract_json(raw_lines)
+--
+--           local ok, data = pcall(vim.json.decode, json_text)
+--           if not ok or not data or not data.Results then
+--             return done {}
+--           end
+--
+--           local diagnostics = {}
+--
+--           for _, result in ipairs(data.Results) do
+--             if result.Misconfigurations then
+--               for _, issue in ipairs(result.Misconfigurations) do
+--                 table.insert(diagnostics, {
+--                   row = issue.StartLine or 1,
+--                   col = 1,
+--                   end_row = issue.EndLine or (issue.StartLine or 1),
+--                   source = 'trivy',
+--                   message = issue.Message or issue.Title or issue.ID or 'Trivy issue',
+--                   severity = null_ls.diagnostics.severities.warning,
+--                 })
+--               end
+--             end
+--           end
+--
+--           done(diagnostics)
+--         end,
+--       },
+--     }
+--
+--     null_ls.setup {
+--       debug = true,
+--       sources = {
+--         trivy,
+--       },
+--     }
+--   end,
+-- }
