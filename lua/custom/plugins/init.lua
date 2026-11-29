@@ -1,5 +1,5 @@
--- You can add your own plugins here or in other files in this directory!
---  I promise not to create any merge conflicts in this directory :)
---
--- See the kickstart.nvim README for more information
-return {}
+-- Keep custom plugin configuration ordered after upstream setup.
+require 'custom.plugins.formatting'
+require 'custom.plugins.lint'
+require 'custom.plugins.ui'
+require 'custom.plugins.markdown-preview'

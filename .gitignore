@@ -5,4 +5,8 @@ test.sh
 nvim
 
 spell/
+
+# Keep the old Lazy lockfile ignored; the vim.pack lockfile is tracked in this fork.
 lazy-lock.json
+
+.DS_Store
