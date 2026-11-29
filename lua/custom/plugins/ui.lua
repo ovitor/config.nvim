@@ -3,7 +3,10 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
-        ['<leader>'] = 'close_window',
+        ['<space>'] = 'none',
+        s = 'none',
+        o = 'none',
+        ['<C-v>'] = 'open_vsplit',
       },
     },
   },
